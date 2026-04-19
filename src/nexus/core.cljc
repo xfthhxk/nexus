@@ -15,7 +15,7 @@
             (try
               (cond-> state
                 (ifn? f) f)
-              (catch #?(:clj Exception :cljs :default) e
+              (catch #?(:clj Exception :cljr Exception :cljs :default) e
                 (update state :errors conjv
                         (into {:phase phase
                                :err e

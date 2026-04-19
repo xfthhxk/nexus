@@ -143,15 +143,18 @@
 (defn event? [x]
   (when x
     #?(:cljs (instance? js/Event x)
-       :clj false)))
+       :clj false
+       :cljr false)))
 
 (defn now []
   #?(:cljs (js/Date.)
-     :clj (java.util.Date.)))
+     :clj (java.util.Date.)
+     :cljr DateTime/NOW))
 
 (defn now-ms []
   #?(:cljs (.now js/performance)
-     :clj  (/ (System/nanoTime) 1e6)))
+     :clj  (/ (System/nanoTime) 1e6)
+     :cljr (.ToUnixTimeMilliseconds DateTimeOffset/Now)))
 
 (defn round-tenth [ms]
   (/ (Math/round (* ms 10)) 10.0))

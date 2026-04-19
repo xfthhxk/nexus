@@ -51,4 +51,4 @@
 (defn start [nexus el store]
   (r/set-dispatch! #(nexus/dispatch nexus store (select-keys %1 [:replicant/dom-event]) %2))
   (add-watch store ::render #(r/render el (render-ui %4)))
-  (swap! store assoc ::started-at #?(:cljs (js/Date.) :clj (java.util.Date.))))
+  (swap! store assoc ::started-at #?(:cljs (js/Date.) :clj (java.util.Date.) :cljr DateTime/NOW)))
